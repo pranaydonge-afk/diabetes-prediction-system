@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Risk Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Diabetes Risk Assessment</h1>
+            <p>Enter patient clinical metrics to evaluate diabetes risk using Random Forest.</p>
+        </header>
+
+        <form id="predictionForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" required>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age (Years)</label>
+                    <input type="number" id="age" name="age" min="1" max="120" step="0.1" value="45" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="hypertension">Hypertension</label>
+                    <select id="hypertension" name="hypertension" required>
+                        <option value="0">No (0)</option>
+                        <option value="1">Yes (1)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="heart_disease">Heart Disease</label>
+                    <select id="heart_disease" name="heart_disease" required>
+                        <option value="0">No (0)</option>
+                        <option value="1">Yes (1)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="smoking_history">Smoking History</label>
+                    <select id="smoking_history" name="smoking_history" required>
+                        <option value="never">Never</option>
+                        <option value="No Info">No Info</option>
+                        <option value="former">Former</option>
+                        <option value="current">Current</option>
+                        <option value="ever">Ever</option>
+                        <option value="not current">Not Current</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bmi">BMI (kg/m²)</label>
+                    <input type="number" id="bmi" name="bmi" min="10" max="100" step="0.01" value="27.32" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="HbA1c_level">HbA1c Level (%)</label>
+                    <input type="number" id="HbA1c_level" name="HbA1c_level" min="3.0" max="15.0" step="0.1" value="5.8" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="blood_glucose_level">Blood Glucose Level (mg/dL)</label>
+                    <input type="number" id="blood_glucose_level" name="blood_glucose_level" min="50" max="400" step="1" value="140" required>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn">Predict Diabetes Risk</button>
+        </form>
+
+        <div id="resultBox" class="result-box hidden">
+            <h2 id="resultTitle"></h2>
+            <p id="resultProb"></p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
